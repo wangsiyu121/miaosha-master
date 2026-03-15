@@ -57,7 +57,15 @@ public enum ResultStatus {
      */
     MIAO_SHA_OVER(40001, "商品已经秒杀完毕"),
     REPEATE_MIAOSHA(40002, "不能重复秒杀"),
-    MIAOSHA_FAIL(40003, "秒杀失败");
+    MIAOSHA_FAIL(40003, "秒杀失败"),
+
+    /**
+     * 秒杀历史记录模块
+     */
+    HISTORY_NOT_EXIST(70001, "秒杀历史记录不存在"),
+    HISTORY_ADD_FAIL(70002, "添加秒杀历史记录失败"),
+    HISTORY_UPDATE_FAIL(70003, "更新秒杀历史记录失败"),
+    HISTORY_DELETE_FAIL(70004, "删除秒杀历史记录失败");
 
     /**
      * 商品模块
