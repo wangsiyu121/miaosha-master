@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.geekq.miaosha.mapper.MiaoshaHistoryMapper" >
+
+    <resultMap id="BaseResultMap" type="MiaoshaHistory" >
+        <id column="id" property="id" jdbcType="BIGINT" />
+        <result column="user_id" property="userId" jdbcType="BIGINT" />
+        <result column="goods_id" property="goodsId" jdbcType="BIGINT" />
+        <result column="goods_name" property="goodsName" jdbcType="VARCHAR" />
+        <result column="goods_price" property="goodsPrice" jdbcType="DOUBLE" />
+        <result column="miaosha_price" property="miaoshaPrice" jdbcType="DOUBLE" />
+        <result column="status" property="status" jdbcType="INTEGER" />
+        <result column="miaosha_time" property="miaoshaTime" jdbcType="TIMESTAMP" />
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" />
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" />
+    </resultMap>
+
+    <sql id="base_column">
+        id, user_id, goods_id, goods_name, goods_price, miaosha_price, status, miaosha_time, create_time, update_time
+    </sql>
+
+    <insert id="insert" parameterType="MiaoshaHistory" useGeneratedKeys="true" keyProperty="id" >
+        insert into miaosha_history
+        (user_id, goods_id, goods_name, goods_price, miaosha_price, status, miaosha_time, create_time, update_time)
+        values
+        (#{userId}, #{goodsId}, #{goodsName}, #{goodsPrice}, #{miaoshaPrice}, #{status}, #{miaoshaTime}, #{createTime}, #{updateTime})
+    </insert>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        delete from miaosha_history where id = #{id}
+    </delete>
+
+    <update id="update" parameterType="MiaoshaHistory">
+        update miaosha_history
+        <set>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="goodsId != null">
+                goods_id = #{goodsId},
+            </if>
+            <if test="goodsName != null">
+                goods_name = #{goodsName},
+            </if>
+            <if test="goodsPrice != null">
+                goods_price = #{goodsPrice},
+            </if>
+            <if test="miaoshaPrice != null">
+                miaosha_price = #{miaoshaPrice},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="miaoshaTime != null">
+                miaosha_time = #{miaoshaTime},
+            </if>
+            update_time = #{updateTime}
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        select <include refid="base_column" />
+        from miaosha_history
+        where id = #{id}
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        select <include refid="base_column" />
+        from miaosha_history
+        where user_id = #{userId}
+        order by create_time desc
+    </select>
+
+    <select id="selectByGoodsId" resultMap="BaseResultMap">
+        select <include refid="base_column" />
+        from miaosha_history
+        where goods_id = #{goodsId}
+        order by create_time desc
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select <include refid="base_column" />
+        from miaosha_history
+        order by create_time desc
+    </select>
+
+    <select id="selectByCondition" resultMap="BaseResultMap">
+        select <include refid="base_column" />
+        from miaosha_history
+        <where>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+            <if test="goodsId != null">
+                and goods_id = #{goodsId}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+</mapper>
